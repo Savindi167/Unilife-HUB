@@ -1,0 +1,158 @@
+.page { display: flex; flex-direction: column; gap: 1.75rem; animation: pageEntry 0.45s ease both; }
+
+/* Toast */
+.toast {
+  position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+  z-index: 300; padding: 0.7rem 1.4rem; border-radius: 100px;
+  font-size: 0.9rem; font-weight: 600; box-shadow: var(--shadow-lg);
+  animation: slideIn 0.3s ease;
+}
+.success { background: linear-gradient(135deg,#10b981,#059669); color:#fff; }
+.error   { background: linear-gradient(135deg,#ef4444,#dc2626); color:#fff; }
+@keyframes slideIn { from { opacity:0; transform: translateX(-50%) translateY(-10px); } }
+
+/* Header */
+.hdr { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 45%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+.sub   { color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.25rem; }
+
+/* Filter buttons */
+.filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.filterBtn {
+  padding: 0.4rem 0.9rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--text-secondary); font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; transition: var(--transition);
+}
+.filterBtn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.filterBtn.active {
+  background: linear-gradient(135deg, rgba(124,58,237,0.28), rgba(99,102,241,0.2));
+  border-color: rgba(124,58,237,0.6);
+  color: var(--purple-light);
+  box-shadow: 0 0 0 1px rgba(124,58,237,0.25), 0 4px 15px rgba(124,58,237,0.18);
+}
+
+/* Spinner / Empty */
+.spinner { display:flex; justify-content:center; padding: 4rem 0; }
+.ring { width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.empty {
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  padding:3rem;text-align:center;
+  background:var(--bg-card);border:1px dashed var(--border);border-radius:var(--radius);
+}
+.empty span{font-size:3rem}.empty h3{font-size:1.1rem}
+.empty p{color:var(--text-secondary);font-size:.88rem}
+
+/* Entry list */
+.list { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--mood-col, var(--purple));
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.3rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  transition: all 0.25s ease;
+}
+.card:hover   {
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25), 4px 0 0 var(--mood-col, var(--purple)) inset;
+  transform: translateX(4px);
+}
+.cardEdit { border-color: var(--purple) !important; background: rgba(124,58,237,0.05) !important; }
+
+/* Card left */
+.cardLeft { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.moodEmoji { font-size: 2rem; line-height: 1; }
+.moodLabel { display: block; font-size: 0.92rem; font-weight: 700; }
+.entryDate { display: block; font-size: 0.75rem; color: var(--text-muted); }
+
+/* Metrics */
+.metrics { display: flex; gap: 0.85rem; flex-wrap: wrap; flex: 1; }
+.metric  {
+  display: flex; align-items: center; gap: 0.3rem;
+  font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+  background: var(--bg-secondary);
+  padding: 0.3rem 0.7rem; border-radius: 100px;
+}
+
+/* Notes */
+.notes {
+  width: 100%; font-size: 0.82rem; color: var(--text-muted);
+  font-style: italic; white-space: pre-wrap; word-break: break-word;
+}
+
+/* Actions */
+.actions { display: flex; gap: 0.5rem; margin-left: auto; }
+.editBtn {
+  padding: 0.35rem 0.8rem; font-size: 0.78rem;
+  background: var(--purple-dim); border: 1px solid var(--purple);
+  color: var(--purple-light); border-radius: var(--radius-xs);
+  cursor: pointer; transition: var(--transition);
+}
+.editBtn:hover { background: var(--purple); color: #fff; }
+.delBtn {
+  padding: 0.35rem 0.55rem; font-size: 0.82rem;
+  background: var(--rose-dim); border: 1px solid rgba(244,63,94,0.35);
+  color: #fb7185; border-radius: var(--radius-xs);
+  cursor: pointer; transition: var(--transition);
+}
+.delBtn:hover { background: var(--rose); color: #fff; }
+
+/* Edit form */
+.editForm { width: 100%; display: flex; flex-direction: column; gap: 1rem; }
+.editTitle { font-size: 0.9rem; font-weight: 700; color: var(--purple-light); }
+.editGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 0.85rem; }
+.editField { display: flex; flex-direction: column; gap: 0.3rem; }
+.editField label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+.sel,.inp {
+  padding: 0.5rem 0.7rem;
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-radius: var(--radius-xs); color: var(--text-primary);
+  font-size: 0.85rem; outline: none;
+}
+.sel:focus,.inp:focus { border-color: var(--purple); }
+.slider { width: 100%; accent-color: var(--purple); }
+.ta {
+  width:100%;padding:.65rem .85rem;
+  background:var(--bg-secondary);border:1px solid var(--border);
+  border-radius:var(--radius-xs);color:var(--text-primary);
+  font-size:.85rem;font-family:inherit;resize:vertical;outline:none;
+}
+.ta:focus { border-color: var(--purple); }
+.editActions { display: flex; gap: 0.6rem; }
+.saveBtn {
+  padding: 0.5rem 1.1rem; background: linear-gradient(135deg,#7c3aed,#6366f1);
+  color: #fff; border: none; border-radius: var(--radius-xs);
+  font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: var(--transition);
+}
+.saveBtn:hover { filter: brightness(1.1); }
+.cancelBtn {
+  padding: 0.5rem 1rem;
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  color: var(--text-secondary); border-radius: var(--radius-xs);
+  font-size: 0.85rem; cursor: pointer; transition: var(--transition);
+}
+.cancelBtn:hover { color: var(--text-primary); }
+
+.inputErr { border-color: var(--rose) !important; }
+.errMsg { color: var(--rose); font-size: 0.75rem; margin: 0.25rem 0 0; }
+
+@media (max-width: 540px) {
+  .card { padding: 0.9rem 1rem; }
+  .metrics { gap: 0.5rem; }
+  .editGrid { grid-template-columns: 1fr 1fr; }
+}

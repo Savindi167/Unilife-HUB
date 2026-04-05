@@ -1,0 +1,169 @@
+.page { display: flex; flex-direction: column; gap: 1.75rem; animation: pageEntry 0.45s ease both; }
+
+/* Toast */
+.toast {
+  position:fixed;top:80px;left:50%;transform:translateX(-50%);
+  z-index:300;padding:.7rem 1.4rem;border-radius:100px;
+  font-size:.9rem;font-weight:600;box-shadow:var(--shadow-lg);animation:slide .3s ease;
+}
+.success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.error  {background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+@keyframes slide{from{opacity:0;transform:translateX(-50%) translateY(-10px)}}
+
+/* Header */
+.hdr  { display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+.title{
+  font-size:1.5rem;font-weight:800;
+  background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 45%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+.sub  { color:var(--text-secondary);font-size:.88rem;margin-top:.25rem; }
+
+.addBtn {
+  padding:.55rem 1.2rem;
+  background:linear-gradient(135deg,#7c3aed,#6366f1);
+  color:#fff;border:none;border-radius:100px;
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 16px rgba(124,58,237,.35);transition:var(--transition);
+}
+.addBtn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+/* Progress bar */
+.progressBar {
+  position:relative;height:10px;
+  background:rgba(255,255,255,.07);
+  border-radius:5px;overflow:hidden;
+}
+.progressFill {
+  height:100%;border-radius:5px;
+  background: linear-gradient(90deg, #7c3aed, #a78bfa, #06b6d4, #7c3aed);
+  background-size: 300% auto;
+  animation: shimmer 2.5s linear infinite;
+  transition:width .5s ease;
+}
+.progressLabel {
+  position:absolute;right:0;top:14px;
+  font-size:.7rem;color:var(--text-muted);
+}
+
+/* Form card */
+.formCard {
+  background:var(--bg-card);border:1px solid var(--purple);
+  border-radius:var(--radius);padding:1.5rem;
+  animation:fadeDown .25s ease;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}}
+.formTitle{font-size:1rem;font-weight:700;margin-bottom:1.1rem;color:var(--purple-light)}
+
+.formGrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1rem;margin-bottom:1.25rem;
+}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field label{font-size:.78rem;color:var(--text-muted);font-weight:600}
+.inp{
+  padding:.55rem .8rem;
+  background:var(--bg-secondary);border:1px solid var(--border);
+  border-radius:var(--radius-xs);color:var(--text-primary);
+  font-size:.88rem;outline:none;font-family:inherit;transition:border-color .2s;
+}
+.inp:focus{border-color:var(--purple)}
+.inp.err{border-color:var(--rose)}
+.errMsg{font-size:.72rem;color:#fb7185}
+
+.colorRow{ display:flex;gap:.4rem;flex-wrap:wrap;padding-top:.15rem; }
+.colorDot{
+  width:24px;height:24px;border-radius:50%;border:2px solid transparent;
+  cursor:pointer;transition:var(--transition);
+}
+.colorDot:hover{transform:scale(1.15)}
+.colorActive{border-color:#fff !important;transform:scale(1.2)!important;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+
+.submit{
+  padding:.65rem 1.4rem;
+  background:linear-gradient(135deg,#7c3aed,#6366f1);
+  color:#fff;border:none;border-radius:var(--radius-xs);
+  font-size:.9rem;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 16px rgba(124,58,237,.35);transition:var(--transition);
+}
+.submit:hover{filter:brightness(1.1)}
+
+/* Spinner / Empty */
+.spinner{display:flex;justify-content:center;padding:3rem}
+.ring{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  padding:3rem;text-align:center;
+  background:var(--bg-card);border:1px dashed var(--border);border-radius:var(--radius);
+}
+.empty span{font-size:3rem}.empty h3{font-size:1.1rem}
+.empty p{color:var(--text-secondary);font-size:.88rem}
+
+/* Habit grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
+
+.card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.3rem;
+  display:flex;flex-direction:column;gap:.9rem;
+  transition:var(--transition);position:relative;overflow:hidden;
+}
+.card::after{
+  content:'';position:absolute;top:0;right:0;
+  width:80px;height:80px;border-radius:50%;
+  background:var(--col);opacity:.06;transform:translate(25%,-25%);
+}
+.card:hover{background:rgba(255,255,255,0.06);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,0.35),0 0 0 1px rgba(124,58,237,0.22)}
+.cardDone{border-color:rgba(16,185,129,.4)!important;background:rgba(16,185,129,.05)!important}
+
+.colorBar{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--col);border-radius:var(--radius) var(--radius) 0 0;
+}
+.cardTop{display:flex;align-items:flex-start;gap:.75rem}
+.cardInfo{flex:1}
+.cardName  {display:block;font-size:.95rem;font-weight:700}
+.cardTarget{display:block;font-size:.75rem;color:var(--text-muted);margin-top:.15rem}
+.delIcon{
+  background:none;border:none;color:var(--text-muted);
+  font-size:.8rem;cursor:pointer;padding:.15rem .3rem;
+  border-radius:4px;transition:var(--transition);line-height:1;margin-top:-.1rem;
+}
+.delIcon:hover{background:var(--rose-dim);color:#fb7185}
+
+/* Streak */
+.streakRow{display:flex;align-items:center;gap:.3rem}
+.fireIcon{font-size:1.2rem}
+.streakNum{font-size:1.3rem;font-weight:800;color:var(--col)}
+.streakLabel{font-size:.75rem;color:var(--text-secondary)}
+.totalDays{font-size:.72rem;color:var(--text-muted)}
+
+/* Mini progress bar */
+.miniBar{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.miniFill{height:100%;border-radius:3px;transition:width .5s ease;
+  background: linear-gradient(90deg, var(--col), color-mix(in srgb, var(--col) 60%, #06b6d4));
+}
+
+/* Toggle button */
+.toggleBtn{
+  width:100%;padding:.6rem;
+  background:none;border:2px solid var(--border);
+  border-radius:var(--radius-xs);
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:var(--transition);color:var(--text-secondary);
+}
+.toggleBtn:hover{background:rgba(255,255,255,.05);transform:none}
+.toggleDone{
+  background:rgba(16,185,129,.12)!important;
+  border-color:rgba(16,185,129,.4)!important;
+  color:#6ee7b7!important;
+}
+
+@media(max-width:540px){
+  .formGrid{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+}
